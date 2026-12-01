@@ -1,0 +1,27 @@
+<html>
+    <body>
+        <script>
+            // Task 1: Array of 1..10, output double the values using map()
+            let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+            document.write("Original Array (1..10): " + numbers + "<br><br>");
+
+            let n1 = numbers.map(a => a * 2);
+            document.write("Task 1 - Double Values (map): " + n1 + "<br><br>");
+
+            // Task 2: Array of n values from 1..n, output sum of n numbers using reduce()
+            let n = Number(prompt("Enter a value for n (Sum & Factorial):")) || 5;
+            let rangeN = [];
+            for (let i = 1; i <= n; i++) {
+                rangeN.push(i);
+            }
+            document.write("Array from 1 to " + n + ": " + rangeN + "<br><br>");
+
+            let sum = rangeN.reduce((acc, a) => acc + a, 0);
+            document.write("Task 2 - Sum of 1 to " + n + " (reduce): " + sum + "<br><br>");
+
+            // Task 3: Array of n values from 1..n, calculate factorial of n using reduce()
+            let factorial = rangeN.reduce((acc, a) => acc * a, 1);
+            document.write("Task 3 - Factorial of " + n + " (reduce): " + factorial + "<br><br>");
+        </script>
+    </body>
+</html>
