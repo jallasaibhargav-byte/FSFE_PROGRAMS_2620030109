@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Skill Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 30px;
+    }
+
+    .box {
+      max-width: 450px;
+      margin: auto;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .header {
+      background: #0066cc;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .form-area {
+      padding: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+
+    .skills {
+      margin-top: 8px;
+    }
+
+    .skills label {
+      display: inline-block;
+      margin-right: 15px;
+      font-weight: normal;
+    }
+
+    .buttons {
+      margin-top: 18px;
+    }
+
+    button {
+      padding: 9px 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+    }
+
+    .register-btn {
+      background: #0066cc;
+      color: white;
+    }
+
+    .clear-btn {
+      background: #ddd;
+      margin-left: 8px;
+    }
+
+    .output {
+      max-width: 450px;
+      margin: 20px auto;
+    }
+
+    .card {
+      background: white;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      border-left: 4px solid #0066cc;
+      border-radius: 4px;
+    }
+
+    .remove-btn {
+      background: #d9534f;
+      color: white;
+      margin-top: 8px;
+      padding: 5px 10px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <div class="header">Student Skill Registration</div>
+
+    <div class="form-area">
+      <form id="regForm">
+        <label>Full Name</label>
+        <input type="text" id="name" required>
+
+        <label>Roll Number</label>
+        <input type="text" id="roll" required>
+
+        <label>Email</label>
+        <input type="email" id="email" required>
+
+        <label>Course</label>
+        <select id="course" required>
+          <option value="">-- Select Course --</option>
+          <option value="B.Tech">B.Tech</option>
+          <option value="B.Sc">B.Sc</option>
+          <option value="BCA">BCA</option>
+          <option value="MCA">MCA</option>
+        </select>
+
+        <label>Skills</label>
+        <div class="skills">
+          <label><input type="checkbox" class="skill" value="HTML"> HTML</label>
+          <label><input type="checkbox" class="skill" value="CSS"> CSS</label>
+          <label><input type="checkbox" class="skill" value="JavaScript"> JavaScript</label>
+        </div>
+
+        <div class="buttons">
+          <button type="submit" class="register-btn">Register</button>
+          <button type="button" class="clear-btn" onclick="clearForm()">Clear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="output" id="output"></div>
+
+  <script>
+    const form = document.getElementById("regForm");
+    const output = document.getElementById("output");
+
+    
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    function showStudents() {
+      output.innerHTML = "";
+
+      students.forEach((student, index) => {
+        output.innerHTML += `
+          <div class="card">
+            <p><b>Name:</b> ${student.name}</p>
+            <p><b>Roll No:</b> ${student.roll}</p>
+            <p><b>Email:</b> ${student.email}</p>
+            <p><b>Course:</b> ${student.course}</p>
+            <p><b>Skills:</b> ${student.skills.join(", ") || "None"}</p>
+            <button class="remove-btn" onclick="removeStudent(${index})">Remove</button>
+          </div>
+        `;
+      });
+    }
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const skills = [];
+      document.querySelectorAll(".skill:checked").forEach(box => {
+        skills.push(box.value);
+      });
+
+      students.push({
+        name: document.getElementById("name").value,
+        roll: document.getElementById("roll").value,
+        email: document.getElementById("email").value,
+        course: document.getElementById("course").value,
+        skills: skills
+      });
+
+      localStorage.setItem("students", JSON.stringify(students));
+      showStudents();
+      form.reset();
+    });
+
+    function clearForm() {
+      form.reset();
+    }
+
+    function removeStudent(index) {
+      students.splice(index, 1);
+      localStorage.setItem("students", JSON.stringify(students));
+      showStudents();
+    }
+
+    
+    showStudents();
+  </script>
+
+</body>
+</html>
