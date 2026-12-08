@@ -1,0 +1,39 @@
+<html>
+    <head>
+        <title>Bill Calculator</title>
+    </head>
+    <body>
+        <h2>Bill Calculator</h2>
+        <label>Price: <input type="number" id="price" value="500" min="0"></label>
+        <br><br>
+        <label>Quantity: <input type="number" id="qty" value="5" min="1"></label>
+        <br><br>
+        <button onclick="calculateBill()">Calculate Bill</button>
+
+        <div id="output" style="margin-top: 16px;"></div>
+        <script>
+            function calculateBill(){
+                const price = Number(document.getElementById("price").value);
+                const quantity = Number(document.getElementById("qty").value);
+                const amount = price*quantity;
+                let discountRate = 0;
+                if(amount>=3000){
+                    discountRate = 0.2;
+                }
+                else if(amount>=2000){
+                    discountRate = 0.1;
+                }
+                const discount = amount*discountRate;
+                const final = amount - discount;
+
+                document.getElementById("output").innerHTML = `
+                    <p><strong>Price:</strong> ${price.toFixed(2)}</p>
+                    <p><strong>Quantity:</strong> ${quantity}</p>
+                    <p><strong>Amount:</strong> ${amount.toFixed(2)}</p>
+                    <p><strong>Discount (${discountRate * 100}%):</strong> -${discount.toFixed(2)}</p>
+                    <p><strong>Net Payable:</strong> ${final.toFixed(2)}</p>
+                `;
+            }
+        </script>
+    </body>
+</html>
